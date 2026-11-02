@@ -289,9 +289,9 @@ body {
         display: block;
     }
 
-    /* ponytail: mobile shows only the showMeasure button from the tools section */
+    /* ponytail: mobile shows only the showMeasure + refreshResource buttons from the tools section */
     .panels #toolsSection .form-block:not(:has(#btnShowMeasure)),
-    .panels #toolsSection .form-block > *:not(#btnShowMeasure) {
+    .panels #toolsSection .form-block > *:not(#btnShowMeasure):not(#btnRefreshResource) {
         display: none;
     }
 }

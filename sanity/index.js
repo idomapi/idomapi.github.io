@@ -14,10 +14,13 @@ function initGovMap() {
 }
 
 function createMap() {
+    // ponytail: same breakpoint as the mobile @media block in index.css
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
     govmap.createMap('map1', {
         token: GOVMAP_TOKEN,
         layers: ['GASSTATIONS', 'bus_stops'],
-        visibleLayers: ['204093', 'GASSTATIONS'],
+        visibleLayers: isMobile ? ['204093', 'GASSTATIONS', '211923'] : ['204093', 'GASSTATIONS'],
         showXY: true,
         isEmbeddedToggle: false,
         background: '0',
@@ -606,6 +609,7 @@ function setupBackgroundToolsPanel() {
     const btnShowMeasure = document.getElementById('btnShowMeasure');
     const btnCloseMeasure = document.getElementById('btnCloseMeasure');
     const btnCloseOpenApps = document.getElementById('btnCloseOpenApps');
+    const btnRefreshResource = document.getElementById('btnRefreshResource');
 
     if (btnSetBackground) {
         btnSetBackground.addEventListener('click', () => {
@@ -621,6 +625,13 @@ function setupBackgroundToolsPanel() {
             const opacity = Number(document.getElementById('opacityValue').value);
             govmap.setLayerOpacity({ layerName, opacity });
             logEvent('setLayerOpacity', { layerName, opacity });
+        });
+    }
+
+    if (btnRefreshResource) {
+        btnRefreshResource.addEventListener('click', () => {
+            govmap.refreshResource({ layerName: '211923' });
+            logEvent('refreshResource', { layerName: '211923' });
         });
     }
 

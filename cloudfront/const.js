@@ -1,10 +1,10 @@
-const DEFAULT_ENV = 'stage';
+const DEFAULT_ENV = 'cloudfront';
 
 const SEARCH_IN_LAYER_STYLE = {
     highlight: true,
     showBubble: false,
     outLineColor: [0, 255, 0, 1],
-    fillColor: [255, 0, 0, 0.5],
+    fillColor: [255, 255, 0, 0.5],
 };
 
 const ENV_CONFIG = {
@@ -20,6 +20,18 @@ const ENV_CONFIG = {
             { layerName: '162881', radius: 25 },
         ],
         searchInLayerPresets: {
+            lrt_line: {
+                layerName: 'lrt_line',
+                fieldName: 'name',
+                fieldValues: ['אדום'],
+                ...SEARCH_IN_LAYER_STYLE,
+            },
+            lrt_line2: {
+                layerName: 'lrt_line',
+                fieldName: 'name',
+                fieldValues: ['סגול'],
+                ...SEARCH_IN_LAYER_STYLE,
+            },
             layer_163074: {
                 layerName: 'layer_163074',
                 fieldName: 'value0',

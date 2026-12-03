@@ -423,6 +423,75 @@
             </div>
         </details>
         <details class="panel-section">
+            <summary>Style</summary>
+            <div class="panel-body">
+                <fieldset class="form-block">
+                    <legend>setLayerSld(layerName, sldBody)</legend>
+                    <label for="styleLayerName">layerName:</label>
+                    <input type="text" id="styleLayerName" placeholder="statistic_areas_2011">
+                    <label for="styleSld">SLD (pop_total &gt;= 3000, 0.6 opacity):</label>
+                    <textarea id="styleSld" rows="12"></textarea>
+                    <label><input type="checkbox" id="styleShowOthers"> display the rest too (ElseFilter). Replaces the SLD text above with the example</label>
+                    <label><input type="checkbox" id="styleWithLabels"> draw labels</label>
+                    <button type="button" id="btnSetLayerSld">setLayerSld</button>
+                    <button type="button" id="btnResetLayerSld">reset (null)</button>
+                </fieldset>
+                <fieldset class="form-block">
+                    <legend>setLayerCategoryStyle(options)</legend>
+                    <label for="categoryLayerName">layerName:</label>
+                    <input type="text" id="categoryLayerName" placeholder="statistic_areas_2011">
+                    <label><input type="checkbox" id="categoryUseRanges"> use ranges instead of categories</label>
+                    <span id="categoryFieldsWrap">
+                        <label for="categoryField">field (a category matches one exact value):</label>
+                        <input type="text" id="categoryField">
+                        <label for="categoryCategories">categories JSON (value, fillColor, opacity, outlineColor, outlineWidth, radius for points):</label>
+                        <textarea id="categoryCategories" rows="12"></textarea>
+                    </span>
+                    <span id="rangeFieldsWrap" class="hidden">
+                        <label for="rangeField">field (ranges bucket numeric values):</label>
+                        <input type="text" id="rangeField">
+                        <label for="rangeRanges">ranges JSON (min, max, fillColor, opacity, outlineColor, outlineWidth, radius for points):</label>
+                        <textarea id="rangeRanges" rows="12"></textarea>
+                    </span>
+                    <label><input type="checkbox" id="categoryWithDefault"> paint the rest too (defaultStyle). Left out, the features are not drawn</label>
+                    <span id="categoryDefaultStyleWrap" class="hidden">
+                        <label for="categoryDefaultFillColor">defaultStyle fillColor (hex):</label>
+                        <input type="text" id="categoryDefaultFillColor" placeholder="#FFFFFF">
+                        <label for="categoryDefaultOpacity">defaultStyle opacity (0–1):</label>
+                        <input type="number" id="categoryDefaultOpacity" min="0" max="1" step="0.05" placeholder="0.3">
+                        <label for="categoryDefaultOutlineColor">defaultStyle outlineColor (hex):</label>
+                        <input type="text" id="categoryDefaultOutlineColor" placeholder="#000000">
+                        <label for="categoryDefaultOutlineWidth">defaultStyle outlineWidth (px):</label>
+                        <input type="number" id="categoryDefaultOutlineWidth" min="0" step="0.5" placeholder="0.5">
+                        <label><input type="checkbox" id="categoryDefaultWithRadius"> defaultStyle radius (points only — omit for polygons/lines)</label>
+                        <span id="categoryDefaultRadiusWrap" class="hidden">
+                            <label for="categoryDefaultRadius">defaultStyle radius (1–25 px):</label>
+                            <input type="number" id="categoryDefaultRadius" min="1" max="25" placeholder="5">
+                        </span>
+                    </span>
+                    <label><input type="checkbox" id="categoryWithLabel"> draw custom labels (TextSymbolizer in the generated SLD)</label>
+                    <span id="categoryLabelFieldsWrap" class="hidden">
+                        <label for="categoryLabelField">label field (attribute shown on each feature):</label>
+                        <input type="text" id="categoryLabelField">
+                        <label for="categoryLabelFontSize">fontSize (8–24, default 11):</label>
+                        <input type="number" id="categoryLabelFontSize" min="8" max="24" placeholder="11">
+                        <label for="categoryLabelColor">color (hex, default #222222):</label>
+                        <input type="text" id="categoryLabelColor" placeholder="#222222">
+                        <label for="categoryLabelFontWeight">fontWeight:</label>
+                        <select id="categoryLabelFontWeight">
+                            <option value="">bold (default)</option>
+                            <option value="normal">normal</option>
+                        </select>
+                        <label for="categoryLabelHaloColor">haloColor (hex, leave empty for no halo):</label>
+                        <input type="text" id="categoryLabelHaloColor" placeholder="">
+                        <label><input type="checkbox" id="categoryLabelHideDecimal" checked> hide the decimal point on whole numbers (decimalPoint: false)</label>
+                    </span>
+                    <button type="button" id="btnSetLayerCategoryStyle">setLayerCategoryStyle</button>
+                    <button type="button" id="btnResetCategoryStyle">reset (null)</button>
+                </fieldset>
+            </div>
+        </details>
+        <details class="panel-section">
             <summary>שכבת משתמש – getAddEntitiesSample / saveLayerEntities</summary>
             <div class="panel-body">
                 <fieldset class="form-block">

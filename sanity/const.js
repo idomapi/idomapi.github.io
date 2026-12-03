@@ -71,3 +71,146 @@ Driver's name : GPS
 
 19; סוללה: 100% רמת דלק: 0%
 `;
+
+const setLayerSldExampleLayer = 'statistic_areas_2011';
+
+const POP_TOTAL_COLORS = ['#fee5d9', '#fcbba1', '#fc9272', '#fb6a4a', '#de2d26', '#a50f15'];
+
+// Features below 3000 get an outline only, so they stay visible and clickable with no
+// background. ElseFilter matches whatever no other rule in the same FeatureTypeStyle matched,
+// which is why the labels live in a second FeatureTypeStyle: a rule with no filter there would
+// match every feature and leave ElseFilter with nothing.
+const popTotalOtherRule = `
+    <Rule>
+      <Name>other</Name>
+      <Title>Below 3000</Title>
+      <ElseFilter/>
+      <PolygonSymbolizer>
+        <Stroke>
+          <CssParameter name="stroke">#000000</CssParameter>
+          <CssParameter name="stroke-width">0.5</CssParameter>
+        </Stroke>
+      </PolygonSymbolizer>
+    </Rule>`;
+
+// The one condition of the example: the features it matches are drawn (and clickable).
+const popTotalFilter = `<ogc:Filter>
+            <ogc:PropertyIsGreaterThanOrEqualTo>
+              <ogc:PropertyName>pop_total</ogc:PropertyName>
+              <ogc:Literal>3000</ogc:Literal>
+            </ogc:PropertyIsGreaterThanOrEqualTo>
+          </ogc:Filter>`;
+
+// A TextSymbolizer needs its own FeatureTypeStyle when the SLD has an ElseFilter: a rule with no
+// filter in the same one would match every feature and leave the ElseFilter with nothing.
+// Without the rest shown, the labels carry the same filter, so only the drawn features get one.
+// The label uses numberFormat, because a bare PropertyName prints a number with its decimals.
+// The pattern keeps only the decimals a value has (4200 stays 4200, 34.56 stays 34.56).
+// numberFormat gives null for a text value, so isNull sends that value to the plain field.
+function popTotalLabelStyle(showOthers) {
+    const field = setLayerCategoryStyleExampleLabelField;
+    return `
+      <FeatureTypeStyle>
+        <Rule>
+          <Name>labels</Name>${showOthers ? '' : `\n          ${popTotalFilter}`}
+          <TextSymbolizer>
+            <Label>
+              <ogc:Function name="if_then_else">
+                <ogc:Function name="isNull">
+                  <ogc:Function name="numberFormat">
+                    <ogc:Literal>0.##############</ogc:Literal>
+                    <ogc:PropertyName>${field}</ogc:PropertyName>
+                  </ogc:Function>
+                </ogc:Function>
+                <ogc:PropertyName>${field}</ogc:PropertyName>
+                <ogc:Function name="numberFormat">
+                  <ogc:Literal>0.##############</ogc:Literal>
+                  <ogc:PropertyName>${field}</ogc:PropertyName>
+                </ogc:Function>
+              </ogc:Function>
+            </Label>
+            <Font>
+              <CssParameter name="font-family">Arial</CssParameter>
+              <CssParameter name="font-size">11</CssParameter>
+              <CssParameter name="font-weight">bold</CssParameter>
+            </Font>
+            <Fill>
+              <CssParameter name="fill">#222222</CssParameter>
+            </Fill>
+          </TextSymbolizer>
+        </Rule>
+      </FeatureTypeStyle>`;
+}
+
+function buildSetLayerSldExample(options) {
+    const showOthers = options.showOthers;
+    const withLabels = options.withLabels;
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<StyledLayerDescriptor version="1.0.0"
+  xmlns="http://www.opengis.net/sld"
+  xmlns:ogc="http://www.opengis.net/ogc"
+  xmlns:xlink="http://www.w3.org/1999/xlink">
+  <NamedLayer>
+    <Name>govmap:layer_${setLayerSldExampleLayer}</Name>
+    <UserStyle>
+      <Title>Show specific areas</Title>
+      <FeatureTypeStyle>
+        <Rule>
+          <Name>Area 1</Name>
+          ${popTotalFilter}
+          <PolygonSymbolizer>
+            <Fill>
+              <CssParameter name="fill">#ff0000</CssParameter>
+              <CssParameter name="fill-opacity">0.6</CssParameter>
+            </Fill>
+            <Stroke>
+              <CssParameter name="stroke">#000000</CssParameter>
+              <CssParameter name="stroke-width">1</CssParameter>
+            </Stroke>
+          </PolygonSymbolizer>
+        </Rule>${showOthers ? popTotalOtherRule : ''}
+      </FeatureTypeStyle>${withLabels ? popTotalLabelStyle(showOthers) : ''}
+    </UserStyle>
+  </NamedLayer>
+</StyledLayerDescriptor>`;
+}
+
+const setLayerCategoryStyleExampleField = 'shem_yishuv';
+
+const setLayerCategoryStyleExampleCategories = JSON.stringify(
+    [
+        {
+            value: 'גבעתיים',
+            fillColor: POP_TOTAL_COLORS[POP_TOTAL_COLORS.length - 1],
+            opacity: 0.8,
+            outlineColor: '#000000',
+            outlineWidth: 1
+        }
+    ],
+    null,
+    2
+);
+
+const setLayerRangeStyleExampleField = 'age_0_14';
+
+const setLayerRangeStyleExampleRanges = JSON.stringify(
+    Array.from({ length: 5 }, ((_, i) => ({
+        min: 500 + i * 100,
+        max: 600 + i * 100,
+        fillColor: POP_TOTAL_COLORS[i],
+        opacity: 0.8,
+        outlineColor: '#000000',
+        outlineWidth: 1
+    }))),
+    null,
+    2
+);
+
+const setLayerCategoryStyleExampleDefault = {
+    fillColor: '#FFFFFF',
+    opacity: 0.3,
+    outlineColor: '#000000',
+    outlineWidth: 0.5
+};
+
+const setLayerCategoryStyleExampleLabelField = 'pop_total';

@@ -10,6 +10,7 @@ function initGovMap() {
     setupGpsPanel();
     setupDrawAndGeometryPanel();
     setupEntitiesGeometryPanel();
+    setupStylePanel();
     setupLogPanel();
 }
 
@@ -1126,6 +1127,173 @@ function setupEntitiesGeometryPanel() {
             govmap.getEntitiesGeometry(params).then((response) => {
                 logEvent('getEntitiesGeometry', response);
             });
+        });
+    }
+}
+
+function setupStylePanel() {
+    const styleLayerName = document.getElementById('styleLayerName');
+    const styleSld = document.getElementById('styleSld');
+    const styleShowOthers = document.getElementById('styleShowOthers');
+    const styleWithLabels = document.getElementById('styleWithLabels');
+    const btnSetLayerSld = document.getElementById('btnSetLayerSld');
+    const btnResetLayerSld = document.getElementById('btnResetLayerSld');
+    const categoryLayerName = document.getElementById('categoryLayerName');
+    const categoryUseRanges = document.getElementById('categoryUseRanges');
+    const categoryField = document.getElementById('categoryField');
+    const categoryCategories = document.getElementById('categoryCategories');
+    const rangeField = document.getElementById('rangeField');
+    const rangeRanges = document.getElementById('rangeRanges');
+    const categoryWithDefault = document.getElementById('categoryWithDefault');
+    const categoryWithLabel = document.getElementById('categoryWithLabel');
+    const categoryLabelField = document.getElementById('categoryLabelField');
+    const categoryLabelHideDecimal = document.getElementById('categoryLabelHideDecimal');
+    const categoryFieldsWrap = document.getElementById('categoryFieldsWrap');
+    const rangeFieldsWrap = document.getElementById('rangeFieldsWrap');
+    const categoryLabelFieldsWrap = document.getElementById('categoryLabelFieldsWrap');
+    const btnSetLayerCategoryStyle = document.getElementById('btnSetLayerCategoryStyle');
+    const btnResetCategoryStyle = document.getElementById('btnResetCategoryStyle');
+
+    function applyStyleExample(showOthers, withLabels) {
+        if (!styleSld) {
+            return;
+        }
+
+        styleSld.value = buildSetLayerSldExample({
+            showOthers: showOthers,
+            withLabels: withLabels
+        });
+    }
+
+    function syncCategoryStyleFields() {
+        if (!categoryFieldsWrap || !rangeFieldsWrap || !categoryLabelFieldsWrap) {
+            return;
+        }
+
+        const useRanges = categoryUseRanges.checked;
+        const withLabel = categoryWithLabel.checked;
+        categoryFieldsWrap.classList.toggle('hidden', useRanges);
+        rangeFieldsWrap.classList.toggle('hidden', !useRanges);
+        categoryLabelFieldsWrap.classList.toggle('hidden', !withLabel);
+    }
+
+    if (styleLayerName) {
+        styleLayerName.value = setLayerSldExampleLayer;
+    }
+
+    if (styleShowOthers && styleWithLabels) {
+        applyStyleExample(styleShowOthers.checked, styleWithLabels.checked);
+
+        styleShowOthers.addEventListener('change', () => {
+            applyStyleExample(styleShowOthers.checked, styleWithLabels.checked);
+        });
+
+        styleWithLabels.addEventListener('change', () => {
+            applyStyleExample(styleShowOthers.checked, styleWithLabels.checked);
+        });
+    }
+
+    if (btnSetLayerSld) {
+        btnSetLayerSld.addEventListener('click', () => {
+            const layerName = styleLayerName.value.trim();
+            const sldBody = styleSld.value;
+            govmap.setLayerSld(layerName, sldBody);
+            logEvent('setLayerSld', { layerName: layerName });
+        });
+    }
+
+    if (btnResetLayerSld) {
+        btnResetLayerSld.addEventListener('click', () => {
+            const layerName = styleLayerName.value.trim();
+            govmap.setLayerSld(layerName, null);
+            logEvent('setLayerSld', { layerName: layerName });
+        });
+    }
+
+    if (categoryLayerName) {
+        categoryLayerName.value = setLayerSldExampleLayer;
+    }
+
+    if (categoryField) {
+        categoryField.value = setLayerCategoryStyleExampleField;
+    }
+
+    if (categoryCategories) {
+        categoryCategories.value = setLayerCategoryStyleExampleCategories;
+    }
+
+    if (rangeField) {
+        rangeField.value = setLayerRangeStyleExampleField;
+    }
+
+    if (rangeRanges) {
+        rangeRanges.value = setLayerRangeStyleExampleRanges;
+    }
+
+    if (categoryLabelField) {
+        categoryLabelField.value = setLayerCategoryStyleExampleLabelField;
+    }
+
+    if (categoryUseRanges && categoryWithLabel) {
+        syncCategoryStyleFields();
+
+        categoryUseRanges.addEventListener('change', () => {
+            syncCategoryStyleFields();
+        });
+
+        categoryWithLabel.addEventListener('change', () => {
+            syncCategoryStyleFields();
+        });
+    }
+
+    if (btnSetLayerCategoryStyle) {
+        btnSetLayerCategoryStyle.addEventListener('click', () => {
+            const layerName = categoryLayerName.value.trim();
+            const useRanges = categoryUseRanges.checked;
+            const field = useRanges ? rangeField.value.trim() : categoryField.value.trim();
+            const rawJson = useRanges ? rangeRanges.value : categoryCategories.value;
+
+            let parsed;
+
+            try {
+                parsed = JSON.parse(rawJson);
+            } catch (error) {
+                logEvent('setLayerCategoryStyle error', { message: error.message });
+                return;
+            }
+
+            const payload = { layerName, field };
+
+            if (useRanges) {
+                payload.ranges = parsed;
+            } else {
+                payload.categories = parsed;
+            }
+
+            if (categoryWithDefault.checked) {
+                payload.defaultStyle = setLayerCategoryStyleExampleDefault;
+            }
+
+            if (categoryWithLabel.checked) {
+                const label = { field: categoryLabelField.value.trim() };
+
+                if (categoryLabelHideDecimal.checked) {
+                    label.decimalPoint = false;
+                }
+
+                payload.label = label;
+            }
+
+            govmap.setLayerCategoryStyle(payload);
+            logEvent('setLayerCategoryStyle');
+        });
+    }
+
+    if (btnResetCategoryStyle) {
+        btnResetCategoryStyle.addEventListener('click', () => {
+            const layerName = categoryLayerName.value.trim();
+            govmap.setLayerSld(layerName, null);
+            logEvent('setLayerSld', { layerName: layerName, sldBody: null });
         });
     }
 }

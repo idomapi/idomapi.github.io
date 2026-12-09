@@ -20,8 +20,8 @@ function createMap() {
 
     govmap.createMap('map1', {
         token: GOVMAP_TOKEN,
-        layers: ['GASSTATIONS', 'bus_stops'],
-        visibleLayers: isMobile ? ['204093', 'GASSTATIONS', '211923'] : ['204093', 'GASSTATIONS'],
+        layers: ['250417', 'CELL_ACTIVE'],
+        visibleLayers: isMobile ? ['204093', 'GASSTATIONS', '211923'] : ['250258'],
         showXY: true,
         isEmbeddedToggle: false,
         background: '0',

@@ -1,5 +1,10 @@
 function initGovMap() {
+    if (window.matchMedia('(max-width: 768px)').matches) {
+        document.getElementById('cmVisibleLayers').value = '204093, GASSTATIONS, 211923';
+    }
+
     createMap();
+    setupCreateMapPanel();
     setupEventPanel();
     setupZoomPanel();
     setupMapStateLayersPanel();
@@ -15,31 +20,45 @@ function initGovMap() {
 }
 
 function createMap() {
-    // ponytail: same breakpoint as the mobile @media block in index.css
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const value = (id) => document.getElementById(id).value.trim();
+    const checked = (id) => document.getElementById(id).checked;
+    const list = (id) => value(id).split(',').map((s) => s.trim()).filter(Boolean);
+    const json = (id) => (value(id) ? JSON.parse(value(id)) : undefined);
 
-    govmap.createMap('map1', {
-        token: GOVMAP_TOKEN,
-        layers: ['250417', 'CELL_ACTIVE'],
-        visibleLayers: isMobile ? ['204093', 'GASSTATIONS', '211923'] : ['250258'],
-        showXY: true,
-        isEmbeddedToggle: false,
-        background: '0',
-        layersMode: 1,
-        center: { x: 179487, y: 663941 },
-        level: 9,
+    let settings;
+
+    try {
+        settings = {
+            token: GOVMAP_TOKEN,
+            layers: list('cmLayers'),
+            visibleLayers: list('cmVisibleLayers'),
+            customLayersOrder: json('cmCustomLayersOrder'),
+            showXY: checked('cmShowXY'),
+            isEmbeddedToggle: checked('cmIsEmbeddedToggle'),
+            identifyOnlyBubble: checked('cmIdentifyOnlyBubble'),
+            identifyOnlySelect: checked('cmIdentifyOnlySelect'),
+            background: value('cmBackground'),
+            layersMode: Number(value('cmLayersMode')),
+            center: { x: Number(value('cmCenterX')), y: Number(value('cmCenterY')) },
+            level: Number(value('cmLevel')),
+            extent: json('cmExtent')
+        };
+    } catch (e) {
+        logEvent('createMap error', { message: e.message });
+        return;
+    }
+
+    logEvent('createMap', settings);
+
+    govmap.createMap('map1', Object.assign({}, settings, {
         onLoad: function () {
-            console.log('map1 loaded');
-        },
-        // identifyOnlyBubble: true,
-        // identifyOnlySelect: true,
-        // extent: {
-        //     "xmin": 178450.85,
-        //     "ymin": 663337.72,
-        //     "xmax": 180356.52,
-        //     "ymax": 664640.9
-        // }
-    });
+            logEvent('createMap onLoad', { mapDivId: 'map1' });
+        }
+    }));
+}
+
+function setupCreateMapPanel() {
+    document.getElementById('btnCreateMap').addEventListener('click', createMap);
 }
 
 function setupEventPanel() {
@@ -107,6 +126,7 @@ function setupMapStateLayersPanel() {
     const btnGetLayerRenderer = document.getElementById('btnGetLayerRenderer');
     const btnGeocode = document.getElementById('btnGeocode');
     const btnSetVisibleLayers = document.getElementById('btnSetVisibleLayers');
+    const btnSetLayerOrder = document.getElementById('btnSetLayerOrder');
     const btnSetHeatLayer = document.getElementById('btnSetHeatLayer');
     const btnRemoveHeatLayer = document.getElementById('btnRemoveHeatLayer');
     const btnChangeHeatLayerValueField = document.getElementById('btnChangeHeatLayerValueField');
@@ -176,6 +196,15 @@ function setupMapStateLayersPanel() {
             const layersOff = offStr ? offStr.split(',').map((s) => s.trim()).filter(Boolean) : [];
             govmap.setVisibleLayers(layersOn, layersOff);
             logEvent('setVisibleLayers', { layersOn, layersOff });
+        });
+    }
+
+    if (btnSetLayerOrder) {
+        btnSetLayerOrder.addEventListener('click', () => {
+            const orderStr = document.getElementById('layerOrder').value.trim();
+            const layers = orderStr ? orderStr.split(',').map((s) => s.trim()).filter(Boolean) : [];
+            govmap.setLayerOrder(layers);
+            logEvent('setLayerOrder', { layers });
         });
     }
 

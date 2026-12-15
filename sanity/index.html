@@ -42,6 +42,37 @@
     </div>
     <div class="panels">
         <details class="panel-section">
+            <summary>יצירת מפה (createMap)</summary>
+            <div class="panel-body">
+                <fieldset class="form-block">
+                    <legend>createMap('map1', settings)</legend>
+                    <label for="cmLayers">layers (comma-separated):</label>
+                    <input type="text" id="cmLayers" value="GASSTATIONS, bus_stops">
+                    <label for="cmVisibleLayers">visibleLayers (comma-separated):</label>
+                    <input type="text" id="cmVisibleLayers" value="204093, GASSTATIONS">
+                    <label for="cmCustomLayersOrder">customLayersOrder (JSON, index 0 is on top, true turns the layer on):</label>
+                    <textarea id="cmCustomLayersOrder" rows="4" placeholder="[{&quot;bus_stops&quot;: true}, {&quot;GASSTATIONS&quot;: false}]"></textarea>
+                    <label for="cmBackground">background:</label>
+                    <input type="number" id="cmBackground" value="0" min="0" step="1">
+                    <label for="cmLayersMode">layersMode:</label>
+                    <input type="number" id="cmLayersMode" value="1" min="0" step="1">
+                    <label for="cmCenterX">center x:</label>
+                    <input type="number" id="cmCenterX" value="179487" step="any">
+                    <label for="cmCenterY">center y:</label>
+                    <input type="number" id="cmCenterY" value="663941" step="any">
+                    <label for="cmLevel">level:</label>
+                    <input type="number" id="cmLevel" value="9" min="0" max="10" step="1">
+                    <label><input type="checkbox" id="cmShowXY" checked> showXY</label>
+                    <label><input type="checkbox" id="cmIsEmbeddedToggle"> isEmbeddedToggle</label>
+                    <label><input type="checkbox" id="cmIdentifyOnlyBubble"> identifyOnlyBubble</label>
+                    <label><input type="checkbox" id="cmIdentifyOnlySelect"> identifyOnlySelect</label>
+                    <label for="cmExtent">extent (JSON, optional, locks the map):</label>
+                    <textarea id="cmExtent" rows="2" placeholder="{&quot;xmin&quot;: 178450.85, &quot;ymin&quot;: 663337.72, &quot;xmax&quot;: 180356.52, &quot;ymax&quot;: 664640.9}"></textarea>
+                    <button type="button" id="btnCreateMap">createMap</button>
+                </fieldset>
+            </div>
+        </details>
+        <details class="panel-section">
             <summary>אירועי מפה (Map events)</summary>
             <div class="panel-body">
                 <label for="eventSelect">אירוע:</label>
@@ -99,10 +130,16 @@
                 <fieldset class="form-block">
                     <legend>setVisibleLayers(layersOn, layersOff)</legend>
                     <label for="layersOn">layersOn (comma-separated):</label>
-                    <input type="text" id="layersOn" value="250257" placeholder="250257">
+                    <input type="text" id="layersOn" value="GASSTATIONS" placeholder="GASSTATIONS">
                     <label for="layersOff">layersOff (comma-separated):</label>
-                    <input type="text" id="layersOff" value="" placeholder="">
+                    <input type="text" id="layersOff" value="bus_stops" placeholder="bus_stops">
                     <button type="button" id="btnSetVisibleLayers">setVisibleLayers</button>
+                </fieldset>
+                <fieldset class="form-block">
+                    <legend>setLayerOrder(layers)</legend>
+                    <label for="layerOrder">layers (comma-separated, first is on top):</label>
+                    <input type="text" id="layerOrder" value="PARCEL_ALL, GASSTATIONS" placeholder="PARCEL_ALL, GASSTATIONS">
+                    <button type="button" id="btnSetLayerOrder">setLayerOrder</button>
                 </fieldset>
             </div>
         </details>

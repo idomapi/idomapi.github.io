@@ -283,14 +283,13 @@ function setupLayerDataFilterPanel() {
                 continous: false,
                 filterLayer: document.getElementById('selectFeaturesFilterLayer').checked,
                 isZoomToExtent: document.getElementById('selectFeaturesZoomToExtent').checked,
-                layers: ['gasstations'],
+                layers: ['statistic_areas_2011'],
                 returnFields: {
-                    gasstations: isProd
-                        ? ['value1', 'value2', 'value3']
-                        : ['name', 'address', 'company']
+                    statistic_areas_2011: ['shem_yishuv', 'stat11', 'age_0_14']
                 },
-                selectOnMap: true,
-                getWkt: true
+                selectOnMap: document.getElementById('selectFeaturesSelectOnMap').checked,
+                getWkt: document.getElementById('selectFeaturesGetWkt').checked,
+                getMeasurements: document.getElementById('selectFeaturesGetMeasurements').checked
             };
 
             if (geomMode === 'wkt') {
@@ -301,9 +300,8 @@ function setupLayerDataFilterPanel() {
             }
 
             if (document.getElementById('selectFeaturesFilterReshef').checked) {
-                const fieldName = isProd ? 'value2' : 'address';
                 params.whereClause = {
-                    gasstations: `(${fieldName} = 'סעדיה הגאון 24 ת"א')`
+                    statistic_areas_2011: `(shem_yishuv = 'תל אביב -יפו')`
                 };
             }
 

@@ -277,7 +277,6 @@ function setupLayerDataFilterPanel() {
 
     if (btnSelectFeaturesOnMap) {
         btnSelectFeaturesOnMap.addEventListener('click', () => {
-            const isProd = env === 'prod';
             const geomMode = document.querySelector('input[name="selectFeaturesGeom"]:checked').value;
             const params = {
                 continous: false,
@@ -325,15 +324,25 @@ function setupLayerDataFilterPanel() {
             const fieldValuesStr = document.getElementById('searchInFieldValues').value.trim();
             const fieldValues = fieldValuesStr ? fieldValuesStr.split(',').map((s) => s.trim()).filter(Boolean) : [];
             const highlight = document.getElementById('searchInHighlight').checked;
-            govmap.searchInLayer({
+            const showBubble = document.getElementById('searchInShowBubble').checked;
+            const outLineWidthStr = document.getElementById('searchInOutLineWidth').value.trim();
+
+            const params = {
                 layerName,
                 fieldName,
                 fieldValues,
                 highlight,
+                showBubble,
                 fillColor: [255, 0, 0, 0.5],
                 outLineColor: [0, 255, 0, 1]
-            });
-            logEvent('searchInLayer', { layerName, fieldName, fieldValues, highlight });
+            };
+
+            if (outLineWidthStr) {
+                params.outLineWidth = Number(outLineWidthStr);
+            }
+
+            govmap.searchInLayer(params);
+            logEvent('searchInLayer', params);
         });
     }
 

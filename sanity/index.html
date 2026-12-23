@@ -49,7 +49,7 @@
                     <label for="cmLayers">layers (comma-separated):</label>
                     <input type="text" id="cmLayers" value="GASSTATIONS, bus_stops">
                     <label for="cmVisibleLayers">visibleLayers (comma-separated):</label>
-                    <input type="text" id="cmVisibleLayers" value="204093, GASSTATIONS">
+                    <input type="text" id="cmVisibleLayers" value="226714">
                     <label for="cmCustomLayersOrder">customLayersOrder (JSON, index 0 is on top, true turns the layer on):</label>
                     <textarea id="cmCustomLayersOrder" rows="4" placeholder="[{&quot;bus_stops&quot;: true}, {&quot;GASSTATIONS&quot;: false}]"></textarea>
                     <label for="cmBackground">background:</label>
@@ -188,12 +188,15 @@
                 <fieldset class="form-block">
                     <legend>searchInLayer(params)</legend>
                     <label for="searchInLayerName">layerName:</label>
-                    <input type="text" id="searchInLayerName" value="PARCEL_ALL" placeholder="PARCEL_ALL">
+                    <input type="text" id="searchInLayerName" value="layer_226714" placeholder="layer_226714">
                     <label for="searchInFieldName">fieldName:</label>
-                    <input type="text" id="searchInFieldName" value="name" placeholder="name">
+                    <input type="text" id="searchInFieldName" value="value1" placeholder="value1">
                     <label for="searchInFieldValues">fieldValues (comma-separated):</label>
-                    <input type="text" id="searchInFieldValues" value="46/7103/0" placeholder="46/7103/0">
-                    <label><input type="checkbox" id="searchInHighlight"> highlight</label>
+                    <input type="text" id="searchInFieldValues" value="-1" placeholder="-1">
+                    <label><input type="checkbox" id="searchInHighlight" checked> highlight</label>
+                    <label><input type="checkbox" id="searchInShowBubble"> showBubble</label>
+                    <label for="searchInOutLineWidth">outLineWidth (optional, px):</label>
+                    <input type="number" id="searchInOutLineWidth" min="1" placeholder="default per layer">
                     <button type="button" id="btnSearchInLayer">searchInLayer</button>
                 </fieldset>
                 <fieldset class="form-block">

@@ -169,11 +169,29 @@
                 </fieldset>
                 <fieldset class="form-block">
                     <legend>selectFeaturesOnMap(params)</legend>
-                    <label><input type="radio" name="selectFeaturesGeom" value="drawType" checked> drawType (Polygon)</label>
-                    <label><input type="radio" name="selectFeaturesGeom" value="wkt"> wkt POINT(179593 663941)</label>
-                    <label for="selectFeaturesRadius">radius:</label>
+                    <label><input type="radio" name="selectFeaturesGeom" value="drawType" checked> drawType</label>
+                    <label><input type="radio" name="selectFeaturesGeom" value="wkt"> wkt</label>
+                    <label for="selectFeaturesDrawType">drawType:</label>
+                    <select id="selectFeaturesDrawType">
+                        <option value="Point">Point</option>
+                        <option value="Polyline">Polyline</option>
+                        <option value="Polygon" selected>Polygon</option>
+                        <option value="Circle">Circle</option>
+                        <option value="Rectangle">Rectangle</option>
+                        <option value="FreehandPolygon">FreehandPolygon</option>
+                        <option value="FreehandPolyline">FreehandPolyline</option>
+                    </select>
+                    <label for="selectFeaturesWkt">wkt:</label>
+                    <input type="text" id="selectFeaturesWkt" value="POINT(179593 663941)" placeholder="POINT(179593 663941)">
+                    <label for="selectFeaturesRadius">radius (with wkt):</label>
                     <input type="number" id="selectFeaturesRadius" value="100" min="0" step="any">
-                    <label><input type="checkbox" id="selectFeaturesFilterReshef"> address = סעדיה הגאון 24 ת"א</label>
+                    <label for="selectFeaturesLayers">layers (comma-separated):</label>
+                    <input type="text" id="selectFeaturesLayers" value="statistic_areas_2011" placeholder="statistic_areas_2011">
+                    <label for="selectFeaturesReturnFields">returnFields (JSON, per layer):</label>
+                    <textarea id="selectFeaturesReturnFields" rows="3" placeholder='{"statistic_areas_2011": ["shem_yishuv", "stat11"]}'>{"statistic_areas_2011": ["shem_yishuv", "stat11", "age_0_14"]}</textarea>
+                    <label for="selectFeaturesWhereClause">whereClause (JSON, per layer):</label>
+                    <textarea id="selectFeaturesWhereClause" rows="2" placeholder="{&quot;statistic_areas_2011&quot;: &quot;(shem_yishuv = 'תל אביב -יפו')&quot;}">{"statistic_areas_2011": "(shem_yishuv = 'תל אביב -יפו')"}</textarea>
+                    <label><input type="checkbox" id="selectFeaturesContinous"> continous</label>
                     <label><input type="checkbox" id="selectFeaturesFilterLayer"> filterLayer</label>
                     <label><input type="checkbox" id="selectFeaturesZoomToExtent" checked> isZoomToExtent</label>
                     <label><input type="checkbox" id="selectFeaturesSelectOnMap" checked> selectOnMap</label>

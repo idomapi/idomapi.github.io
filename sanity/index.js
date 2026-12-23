@@ -278,30 +278,52 @@ function setupLayerDataFilterPanel() {
     if (btnSelectFeaturesOnMap) {
         btnSelectFeaturesOnMap.addEventListener('click', () => {
             const geomMode = document.querySelector('input[name="selectFeaturesGeom"]:checked').value;
+            const layersStr = document.getElementById('selectFeaturesLayers').value.trim();
+            const returnFieldsStr = document.getElementById('selectFeaturesReturnFields').value.trim();
+            const whereClauseStr = document.getElementById('selectFeaturesWhereClause').value.trim();
+
+            let returnFields;
+            let whereClause;
+
+            try {
+                returnFields = returnFieldsStr ? JSON.parse(returnFieldsStr) : undefined;
+                whereClause = whereClauseStr ? JSON.parse(whereClauseStr) : undefined;
+            } catch (e) {
+                logEvent('selectFeaturesOnMap error', { message: 'Invalid JSON in returnFields or whereClause: ' + e.message });
+                return;
+            }
+
             const params = {
-                continous: false,
+                continous: document.getElementById('selectFeaturesContinous').checked,
                 filterLayer: document.getElementById('selectFeaturesFilterLayer').checked,
                 isZoomToExtent: document.getElementById('selectFeaturesZoomToExtent').checked,
-                layers: ['statistic_areas_2011'],
-                returnFields: {
-                    statistic_areas_2011: ['shem_yishuv', 'stat11', 'age_0_14']
-                },
+                layers: layersStr ? layersStr.split(',').map((s) => s.trim()).filter(Boolean) : [],
                 selectOnMap: document.getElementById('selectFeaturesSelectOnMap').checked,
                 getWkt: document.getElementById('selectFeaturesGetWkt').checked,
                 getMeasurements: document.getElementById('selectFeaturesGetMeasurements').checked
             };
 
-            if (geomMode === 'wkt') {
-                params.wkt = 'POINT(179593 663941)';
-                params.radius = Number(document.getElementById('selectFeaturesRadius').value);
-            } else {
-                params.drawType = getDrawTypeEnum('Polygon');
+            if (returnFields) {
+                params.returnFields = returnFields;
             }
 
-            if (document.getElementById('selectFeaturesFilterReshef').checked) {
-                params.whereClause = {
-                    statistic_areas_2011: `(shem_yishuv = 'תל אביב -יפו')`
-                };
+            if (whereClause) {
+                params.whereClause = whereClause;
+            }
+
+            if (geomMode === 'wkt') {
+                params.wkt = document.getElementById('selectFeaturesWkt').value.trim();
+                params.radius = Number(document.getElementById('selectFeaturesRadius').value);
+            } else {
+                const drawKey = document.getElementById('selectFeaturesDrawType').value;
+                const drawEnum = getDrawTypeEnum(drawKey);
+
+                if (drawEnum == null) {
+                    logEvent('selectFeaturesOnMap error', { message: 'Unknown drawType: ' + drawKey });
+                    return;
+                }
+
+                params.drawType = drawEnum;
             }
 
             govmap.selectFeaturesOnMap(params).then((response) => {
